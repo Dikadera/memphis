@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memphis Autos — Showroom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header class="navbar scrolled" id="navbar">
+    <div class="nav-container">
+      <a href="index.html" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="16.5" stroke="currentColor" stroke-width="1.2" />
+            <path d="M18 2.5V18M18 18L5.2 25.5M18 18L30.8 25.5" stroke="currentColor" stroke-width="1.2"
+              stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-name">MEMPHIS AUTOS</span>
+      </a>
+      <nav class="nav-links" id="navLinks">
+        <a href="index.html">Home</a>
+        <a href="showroom.html">Showroom</a>
+        <a href="index.html#about">Heritage</a>
+        <a href="index.html#contact">Contact</a>
+      </nav>
+      <div class="nav-actions">
+        <a href="index.html#contact" class="btn-mirror btn-sm">Private Viewing</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
+          <span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="index.html" class="mobile-link">Home</a>
+    <a href="showroom.html" class="mobile-link">Showroom</a>
+    <a href="index.html#about" class="mobile-link">Heritage</a>
+    <a href="index.html#contact" class="mobile-link">Contact</a>
+  </div>
+
+  <main style="padding-top: 6rem;">
+    <section class="section inventory-section" id="inventory">
+      <div class="container">
+        <div class="section-header split">
+          <div>
+            <p class="eyebrow">MEMPHIS AUTOS · LIVE FLOOR</p>
+            <h1 class="section-title">The <span class="chrome-text">Showroom</span></h1>
+          </div>
+          <p class="inventory-count" id="inventoryCount">Loading Vehicles...</p>
+        </div>
+
+        <div class="filter-bar glass-mirror" id="filterBar">
+          <div class="filter-group">
+            <label for="filterModel">Model</label>
+            <select id="filterModel">
+              <option value="all">All Models</option>
+              <option value="GLE">GLE-Class</option>
+              <option value="GLS">GLS-Class</option>
+              <option value="S-Class">S-Class</option>
+              <option value="AMG">AMG GT</option>
+              <option value="EQ">EQ Electric</option>
+              <option value="Lexus">Lexus</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filterBody">Body Type</label>
+            <select id="filterBody">
+              <option value="all">All Body Types</option>
+              <option value="SUV">SUV</option>
+              <option value="Sedan">Sedan</option>
+              <option value="Coupe">Coupe</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filterYear">Year</label>
+            <select id="filterYear">
+              <option value="all">All Years</option>
+              <option value="2022">2022</option>
+              <option value="2021">2021</option>
+              <option value="2020">2020</option>
+              <option value="2019">2019</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="filterPrice">Max Price</label>
+            <select id="filterPrice">
+              <option value="all">Any Price</option>
+              <option value="80000000">Up to ₦80,000,000</option>
+              <option value="120000000">Up to ₦120,000,000</option>
+              <option value="160000000">Up to ₦160,000,000</option>
+            </select>
+          </div>
+
+          <button class="btn-ghost" id="filterReset" type="button">Reset</button>
+        </div>
+
+        <div class="inventory-grid" id="inventoryGrid"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">MEMPHIS AUTOS</span>
+        <span class="footer-copy">&copy; 2026 Memphis Autos. All rights reserved.</span>
+      </div>
+      <div class="footer-links">
+        <a href="index.html">Home</a>
+        <a href="showroom.html">Showroom</a>
+        <a href="index.html#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="modal-backdrop" id="vehicleModal" aria-hidden="true">
+    <div class="modal-card glass-mirror" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script type="module" src="app.js"></script>
+</body>
+
+</html>
+

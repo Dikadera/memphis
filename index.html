@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memphis Autos — Curated Mercedes-Benz</title>
+  <meta name="description"
+    content="Memphis Autos. An exclusive Mercedes-Benz dealership specializing in flagship SUVs, S-Class sedans, AMG performance, and EQ electric luxury." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- Subtle ambient mirror sheen overlay -->
+  <div class="ambient-glow" aria-hidden="true"></div>
+
+  <!-- Navigation -->
+  <header class="navbar" id="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="brand">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="18" cy="18" r="16.5" stroke="currentColor" stroke-width="1.2" />
+            <path d="M18 2.5V18M18 18L5.2 25.5M18 18L30.8 25.5" stroke="currentColor" stroke-width="1.2"
+              stroke-linecap="round" />
+          </svg>
+        </span>
+        <span class="brand-name">MEMPHIS AUTOS</span>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#featured">Featured</a>
+        <a href="#inventory">Inventory</a>
+        <a href="#about">Heritage</a>
+        <a href="#services">Services</a>
+        <a href="showroom.html">Showroom</a>
+      </nav>
+
+      <div class="nav-actions">
+        <a href="#contact" class="btn-mirror btn-sm">Private Viewing</a>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Toggle Menu">
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer -->
+  <div class="mobile-drawer" id="mobileDrawer">
+    <a href="#featured" class="mobile-link">Featured</a>
+    <a href="#inventory" class="mobile-link">Inventory</a>
+    <a href="#about" class="mobile-link">Heritage</a>
+    <a href="#services" class="mobile-link">Services</a>
+    <a href="showroom.html" class="mobile-link">Showroom</a>
+  </div>
+
+  <!-- 1. HERO SECTION -->
+  <section class="hero" id="hero">
+    <div class="hero-media">
+      <video class="hero-video" autoplay muted loop playsinline poster="public/images/gle-63.jpg">
+        <source src="https://assets.mixkit.co/videos/preview/mixkit-black-luxury-car-driving-at-night-42921-large.mp4"
+          type="video/mp4" />
+      </video>
+      <div class="hero-fallback-img" style="background-image: url('public/images/gle-63.jpg');"></div>
+      <div class="hero-vignette"></div>
+      <div class="hero-mirror-floor"></div>
+    </div>
+
+    <div class="hero-content">
+      <p class="eyebrow fade-up">MEMPHIS AUTOS &middot; MERCEDES-BENZ</p>
+      <h1 class="hero-title fade-up delay-1">
+        Quiet Luxury with Memphis.<br />
+        <!-- <span class="chrome-text">Obsidian.</span> -->
+      </h1>
+      <p class="hero-subtitle fade-up delay-2">
+        Curated Tokunbo (foreign-used) GLE, GLS, S-Class, AMG, EQ, and Lexus RX 350 automobiles.
+      </p>
+      <div class="hero-cta-group fade-up delay-3">
+        <a href="#inventory" class="btn-mirror">
+          <span>Explore Collection</span>
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M5 12h14M13 6l6 6-6 6" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+        <a href="#featured" class="btn-ghost">Featured Flagships</a>
+      </div>
+    </div>
+
+    <div class="scroll-indicator">
+      <span>SCROLL</span>
+      <div class="scroll-line"></div>
+    </div>
+  </section>
+
+  <!-- 2. FEATURED VEHICLES -->
+  <section class="section featured-section" id="featured">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">CURATED FLAGSHIPS</p>
+          <h2 class="section-title">Featured <span class="chrome-text">Automobiles</span></h2>
+        </div>
+        <p class="section-desc">
+          Hand-selected Mercedes-Benz models presented in obsidian, selenite, and satin graphite finishes.
+        </p>
+      </div>
+
+      <div class="featured-grid" id="featuredGrid">
+        <!-- Populated via app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. INVENTORY / BROWSE -->
+  <section class="section inventory-section" id="inventory">
+    <div class="container">
+      <div class="section-header">
+        <div>
+          <p class="eyebrow">THE COLLECTION</p>
+          <h2 class="section-title">Available <span class="chrome-text">Inventory</span></h2>
+        </div>
+        <div class="inventory-count" id="inventoryCount">6 Vehicles Available</div>
+      </div>
+
+      <!-- Mirror Filter Bar -->
+      <div class="filter-bar glass-mirror">
+        <div class="filter-group">
+          <label for="filterModel">Model</label>
+          <select id="filterModel">
+            <option value="all">All Models</option>
+            <option value="GLE">GLE-Class</option>
+            <option value="GLS">GLS-Class</option>
+            <option value="S-Class">S-Class</option>
+            <option value="AMG">AMG GT</option>
+            <option value="EQ">EQS Electric</option>
+            <option value="Lexus">Lexus</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filterBody">Body Type</label>
+          <select id="filterBody">
+            <option value="all">All Body Types</option>
+            <option value="SUV">SUV</option>
+            <option value="Sedan">Sedan</option>
+            <option value="Coupe">Coupe</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filterYear">Year</label>
+          <select id="filterYear">
+            <option value="all">All Years</option>
+            <option value="2026">2026</option>
+            <option value="2025">2025</option>
+            <option value="2024">2024</option>
+          </select>
+        </div>
+
+        <div class="filter-group">
+          <label for="filterPrice">Max Price</label>
+          <select id="filterPrice">
+            <option value="all">Any Price</option>
+            <option value="180000000">Up to ₦180M</option>
+            <option value="250000000">Up to ₦250M</option>
+            <option value="350000000">Up to ₦350M</option>
+          </select>
+        </div>
+
+        <button class="btn-reset" id="resetFilters">Reset</button>
+      </div>
+
+      <!-- Inventory Grid -->
+      <div class="inventory-grid" id="inventoryGrid">
+        <!-- Populated via app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. ABOUT THE DEALERSHIP -->
+  <section class="section about-section" id="about">
+    <div class="container">
+      <div class="about-grid">
+        <div class="about-visual glass-mirror">
+          <img src="public/images/s-class.jpg" alt="Mercedes-Benz S-Class in dark studio" loading="lazy" />
+          <div class="about-visual-sheen"></div>
+        </div>
+
+        <div class="about-content">
+          <p class="eyebrow">THE HOUSE OF MEMPHIS AUTOS</p>
+          <h2 class="section-title">Precision, Exclusivity,<br /><span class="chrome-text">Uncompromised.</span></h2>
+          <p class="about-lead">
+            Memphis Autos was founded on a singular principle: acquiring a Mercedes-Benz should feel as composed and
+            effortless as driving one.
+          </p>
+          <p class="about-body">
+            We specialize exclusively in low-mileage, bespoke-spec Mercedes-Benz, AMG, and EQ automobiles. Every vehicle
+            in our private gallery undergoes a 180-point master-technician certification, ceramic mirror-finish
+            preservation, and complete provenance verification before entering our showroom floor.
+          </p>
+
+          <div class="about-stats">
+            <div class="stat-item">
+              <span class="stat-value chrome-text">180-Pt</span>
+              <span class="stat-label">Master Inspection</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value chrome-text">100%</span>
+              <span class="stat-label">Clean Provenance</span>
+            </div>
+            <div class="stat-item">
+              <span class="stat-value chrome-text">Private</span>
+              <span class="stat-label">Showroom Delivery</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. SERVICES -->
+  <section class="section services-section" id="services">
+    <div class="container">
+      <div class="section-header centered">
+        <p class="eyebrow">BESPOKE CLIENTELE</p>
+        <h2 class="section-title">Tailored <span class="chrome-text">Ownership</span></h2>
+      </div>
+
+      <div class="services-grid">
+        <article class="service-card glass-mirror">
+          <div class="service-num">01</div>
+          <h3>Private Financing</h3>
+          <p>Discreet, structured lease and acquisition terms tailored through premier private banking partners.</p>
+        </article>
+
+        <article class="service-card glass-mirror">
+          <div class="service-num">02</div>
+          <h3>Curated Trade-In</h3>
+          <p>Instant, transparent market valuation for your current luxury or performance vehicle with seamless equity
+            transfer.</p>
+        </article>
+
+        <article class="service-card glass-mirror">
+          <div class="service-num">03</div>
+          <h3>Master Servicing</h3>
+          <p>Factory-trained Mercedes-Benz &amp; AMG technicians using genuine OEM components and enclosed concierge
+            transport.</p>
+        </article>
+
+        <article class="service-card glass-mirror">
+          <div class="service-num">04</div>
+          <h3>Bespoke Customization</h3>
+          <p>Satin stealth PPF, forged AMG wheel packages, and architectural interior detailing crafted to your
+            specification.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. CLIENT REVIEWS -->
+  <section class="section reviews-section" id="reviews">
+    <div class="container">
+      <div class="section-header">
+        <p class="eyebrow">CLIENT TESTIMONIALS</p>
+        <h2 class="section-title">Client <span class="chrome-text">Reviews</span></h2>
+      </div>
+      <div class="services-grid" id="reviewsGrid">
+        <!-- Populated via app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. CONTACT / VISIT US -->
+  <section class="section contact-section" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <p class="eyebrow">PRIVATE SHOWROOM</p>
+          <h2 class="section-title">Visit <span class="chrome-text">Memphis Autos</span></h2>
+          <p class="contact-desc">
+            Schedule a private viewing or request a bespoke vehicle dossier. Our showroom welcomes guests by appointment
+            and walk-in.
+          </p>
+
+          <div class="showroom-details glass-mirror">
+            <div class="detail-row">
+              <span class="detail-label">Address</span>
+              <span class="detail-val" id="showroomAddress">Awka Anambra </span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Hours</span>
+              <span class="detail-val" id="showroomHours">Mon – Sat: 9:00 AM – 7:00 PM &middot; Sun: By
+                Appointment</span>
+            </div>
+            <div class="detail-row">
+              <span class="detail-label">Concierge</span>
+              <span class="detail-val" id="showroomContact">+1 (901) 555-0194 &middot; concierge@memphisautos.com</span>
+            </div>
+          </div>
+
+          <!-- Minimalist Dark Architectural Map -->
+          <div class="map-frame glass-mirror">
+            <iframe title="Memphis Autos Showroom Location"
+              src="https://www.openstreetmap.org/export/embed.html?bbox=7.0300%2C6.1800%2C7.1100%2C6.2450&layer=mapnik&marker=6.2105%2C7.0719"
+              loading="lazy"></iframe>
+            <div class="map-overlay-label">Memphis Autos &middot; Awka, Anambra</div>
+          </div>
+        </div>
+
+        <form class="contact-form glass-mirror" id="contactForm">
+          <h3>Request a Private Viewing</h3>
+          <div class="form-group">
+            <label for="clientName">Full Name</label>
+            <input type="text" id="clientName" placeholder="Alexander Vance" required />
+          </div>
+          <div class="form-group">
+            <label for="clientEmail">Email Address</label>
+            <input type="email" id="clientEmail" placeholder="alexander@domain.com" required />
+          </div>
+          <div class="form-group">
+            <label for="clientVehicle">Vehicle of Interest</label>
+            <select id="clientVehicle">
+              <option value="General Inquiry">General Collection Inquiry</option>
+              <option value="2021 Mercedes-AMG GLE 63 S (Tokunbo)">2021 Mercedes-AMG GLE 63 S (Tokunbo)</option>
+              <option value="2021 Mercedes-Benz S 580 4MATIC (Tokunbo)">2021 Mercedes-Benz S 580 4MATIC (Tokunbo)
+              </option>
+              <option value="2020 Mercedes-Benz GLS 580 4MATIC (Tokunbo)">2020 Mercedes-Benz GLS 580 4MATIC (Tokunbo)
+              </option>
+              <option value="2020 Mercedes-AMG GT 63 Coupe (Tokunbo)">2020 Mercedes-AMG GT 63 Coupe (Tokunbo)</option>
+              <option value="2022 Mercedes-Benz EQS 580 SUV (Tokunbo)">2022 Mercedes-Benz EQS 580 SUV (Tokunbo)</option>
+              <option value="2020 Mercedes-Benz GLE 450 4MATIC (Tokunbo)">2020 Mercedes-Benz GLE 450 4MATIC (Tokunbo)
+              </option>
+              <option value="2021 Lexus RX 350 F Sport (Tokunbo)">2021 Lexus RX 350 F Sport (Tokunbo)</option>
+              <option value="2019 Lexus RX 350 Luxury (Tokunbo)">2019 Lexus RX 350 Luxury (Tokunbo)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="clientMessage">Message</label>
+            <textarea id="clientMessage" rows="4"
+              placeholder="Preferred viewing date, trade-in details, or specification questions..."></textarea>
+          </div>
+          <button type="submit" class="btn-mirror btn-full">
+            <span>Submit Inquiry</span>
+          </button>
+          <p class="form-status" id="formStatus" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand-name">MEMPHIS AUTOS</span>
+        <span class="footer-copy">&copy; 2026 Memphis Autos. All rights reserved.</span>
+      </div>
+      <div class="footer-links">
+        <a href="#featured">Featured</a>
+        <a href="#inventory">Inventory</a>
+        <a href="#about">Heritage</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Vehicle Detail Modal -->
+  <div class="modal-backdrop" id="vehicleModal" aria-hidden="true">
+    <div class="modal-card glass-mirror" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">&times;</button>
+      <div class="modal-body" id="modalBody">
+        <!-- Populated via app.js -->
+      </div>
+    </div>
+  </div>
+
+
+  <script type="module" src="app.js"></script>
+</body>
+
+</html>

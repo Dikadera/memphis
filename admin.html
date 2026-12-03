@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Memphis Autos — Admin Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="admin.css" />
+</head>
+
+<body>
+  <!-- Auth Screen -->
+  <div id="adminLoginSection" class="auth-wrapper">
+    <div class="auth-card">
+      <p class="auth-brand">Memphis Autos</p>
+      <h1 class="auth-title">Admin Sign In</h1>
+      <p class="auth-sub">Enter the admin password to manage inventory, showroom details, and reviews.</p>
+
+      <form id="adminLoginForm">
+        <div class="field">
+          <label for="adminPassword">Password</label>
+          <input type="password" id="adminPassword" placeholder="Enter password" required />
+        </div>
+        <button type="submit" class="btn btn-primary btn-full">Unlock Admin</button>
+        <p class="status-msg" id="adminAuthStatus" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Admin Dashboard Shell -->
+  <div id="adminDashboard" class="admin-shell" hidden>
+    <aside class="sidebar">
+      <div>
+        <div class="sidebar-brand">
+          <strong>MEMPHIS AUTOS</strong>
+          <span>Admin Console · DB: memphis</span>
+        </div>
+        <nav class="nav-menu">
+          <button type="button" class="nav-item active" data-target="panel-vehicles">Inventory &amp; Uploads</button>
+          <button type="button" class="nav-item" data-target="panel-settings">Showroom &amp; Contact</button>
+          <button type="button" class="nav-item" data-target="panel-reviews">Client Reviews</button>
+        </nav>
+      </div>
+      <div class="sidebar-footer">
+        <a href="showroom.html" class="btn btn-secondary">View Showroom</a>
+        <button type="button" class="btn btn-secondary" id="adminLogoutBtn">Sign Out</button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <h1 id="topbarTitle">Inventory &amp; Uploads</h1>
+        <span class="topbar-badge">Connected · memphis</span>
+      </header>
+
+      <main class="content">
+        <!-- KPI Summary -->
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">Total Vehicles</div>
+            <div class="kpi-value" id="kpiVehicles">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Featured</div>
+            <div class="kpi-value" id="kpiFeatured">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Client Reviews</div>
+            <div class="kpi-value" id="kpiReviews">0</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">Database</div>
+            <div class="kpi-value" style="font-size: 1.15rem; padding-top: 0.35rem;">memphis</div>
+          </div>
+        </div>
+
+        <!-- Panel 1: Vehicles -->
+        <section id="panel-vehicles" class="panel">
+          <div class="panel-header">
+            <div>
+              <h2>Upload Tokunbo Vehicle</h2>
+              <p>Add a new foreign-used vehicle to the live showroom inventory.</p>
+            </div>
+            <button type="button" class="btn btn-secondary" id="seedDefaultBtn">Seed Default Tokunbo</button>
+          </div>
+
+          <form id="adminUploadForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="carModel">Category</label>
+                <select id="carModel" required>
+                  <option value="GLE">GLE</option>
+                  <option value="GLS">GLS</option>
+                  <option value="S-Class">S-Class</option>
+                  <option value="AMG">AMG</option>
+                  <option value="EQ">EQ</option>
+                  <option value="Lexus">Lexus</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="carBody">Body Style</label>
+                <select id="carBody" required>
+                  <option value="SUV">SUV</option>
+                  <option value="Sedan">Sedan</option>
+                  <option value="Coupe">Coupe</option>
+                </select>
+              </div>
+              <div class="field span-2">
+                <label for="carName">Vehicle Name</label>
+                <input type="text" id="carName" placeholder="2021 Lexus RX 350 F Sport (Tokunbo)" required />
+              </div>
+              <div class="field">
+                <label for="carYear">Year</label>
+                <input type="number" id="carYear" value="2021" />
+              </div>
+              <div class="field">
+                <label for="carPrice">Price (₦)</label>
+                <input type="number" id="carPrice" min="0" step="any" placeholder="68500000" />
+              </div>
+              <div class="field">
+                <label for="carMileage">Mileage</label>
+                <input type="text" id="carMileage" placeholder="34,500 mi" />
+              </div>
+              <div class="field">
+                <label for="carPower">Powertrain</label>
+                <input type="text" id="carPower" placeholder="295 hp · 3.5L V6" />
+              </div>
+              <div class="field">
+                <label for="carExterior">Exterior Color</label>
+                <input type="text" id="carExterior" placeholder="Obsidian Black" />
+              </div>
+              <div class="field">
+                <label for="carInterior">Interior Trim</label>
+                <input type="text" id="carInterior" placeholder="Black Semi-Aniline Leather" />
+              </div>
+              <div class="field">
+                <label for="carBadge">Badge</label>
+                <input type="text" id="carBadge" value="Tokunbo · Clean Title" />
+              </div>
+              <div class="field checkbox-field">
+                <input type="checkbox" id="carFeatured" />
+                <label for="carFeatured" style="margin: 0;">Feature on Homepage</label>
+              </div>
+              <div class="field span-2">
+                <label for="carImageFile">Upload Car Images (up to 5)</label>
+                <input type="file" id="carImageFile" accept="image/*" multiple />
+              </div>
+              <div class="field span-2">
+                <label for="carImageUrl">Or Image URL (optional if uploading file)</label>
+                <input type="text" id="carImageUrl" placeholder="public/images/gle-63.jpg or https://..." />
+              </div>
+              <div class="field span-2">
+                <label for="carSpecs">Key Specifications (one per line)</label>
+                <textarea id="carSpecs" rows="3" placeholder="Mark Levinson® Surround Sound&#10;Panoramic Sunroof&#10;360° Camera"></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" id="adminUploadBtn">Publish Vehicle</button>
+            <p class="status-msg" id="adminUploadStatus" aria-live="polite"></p>
+          </form>
+
+          <div style="margin-top: 2rem;">
+            <h3 style="font-size: 0.95rem; font-weight: 600;">Active Vehicles</h3>
+            <div id="adminVehicleList" class="data-list"></div>
+          </div>
+        </section>
+
+        <!-- Panel 2: Showroom Settings -->
+        <section id="panel-settings" class="panel" hidden>
+          <div class="panel-header">
+            <div>
+              <h2>Showroom Contact &amp; Address</h2>
+              <p>Update the address, hours, phone/email, and hero subtitle shown on the site.</p>
+            </div>
+          </div>
+
+          <form id="siteSettingsForm">
+            <div class="form-grid">
+              <div class="field span-2">
+                <label for="siteAddress">Showroom Address</label>
+                <input type="text" id="siteAddress" placeholder="4400 Poplar Avenue, Suite 100, Memphis, TN 38117" required />
+              </div>
+              <div class="field">
+                <label for="siteHours">Showroom Hours</label>
+                <input type="text" id="siteHours" placeholder="Mon – Sat: 9:00 AM – 7:00 PM · Sun: By Appointment" required />
+              </div>
+              <div class="field">
+                <label for="siteContact">Phone &amp; Email</label>
+                <input type="text" id="siteContact" placeholder="+1 (901) 555-0194 · concierge@memphisautos.com" required />
+              </div>
+              <div class="field span-2">
+                <label for="siteHeroSubtitle">Hero Subtitle</label>
+                <input type="text" id="siteHeroSubtitle" placeholder="Curated Tokunbo (foreign-used) GLE, GLS, S-Class, AMG, EQ, and Lexus RX 350 automobiles." required />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" id="saveSettingsBtn">Save Showroom Settings</button>
+            <p class="status-msg" id="settingsStatus" aria-live="polite"></p>
+          </form>
+        </section>
+
+        <!-- Panel 3: Reviews -->
+        <section id="panel-reviews" class="panel" hidden>
+          <div class="panel-header">
+            <div>
+              <h2>Client Reviews</h2>
+              <p>Publish or remove client testimonials displayed on the showroom page.</p>
+            </div>
+          </div>
+
+          <form id="reviewForm">
+            <div class="form-grid">
+              <div class="field">
+                <label for="reviewAuthor">Client Name</label>
+                <input type="text" id="reviewAuthor" placeholder="Chinedu Okafor" required />
+              </div>
+              <div class="field">
+                <label for="reviewVehicle">Vehicle Purchased</label>
+                <input type="text" id="reviewVehicle" placeholder="2021 Lexus RX 350 F Sport" required />
+              </div>
+              <div class="field">
+                <label for="reviewRating">Rating (1–5)</label>
+                <input type="number" id="reviewRating" min="1" max="5" value="5" required />
+              </div>
+              <div class="field span-2">
+                <label for="reviewComment">Review Comment</label>
+                <textarea id="reviewComment" rows="3" placeholder="Cleanest Tokunbo vehicle I have inspected..." required></textarea>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary btn-full" id="addReviewBtn">Publish Review</button>
+            <p class="status-msg" id="reviewStatus" aria-live="polite"></p>
+          </form>
+
+          <div style="margin-top: 2rem;">
+            <h3 style="font-size: 0.95rem; font-weight: 600;">Published Reviews</h3>
+            <div id="adminReviewList" class="data-list"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script type="module" src="admin.js"></script>
+</body>
+
+</html>
