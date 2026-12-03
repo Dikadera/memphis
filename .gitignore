@@ -1,0 +1,9 @@
+# Secrets & local config
+secrets.js
+.env
+.env.*
+*.key
+*.pem
+firebase-debug.log
+.firebase/
+

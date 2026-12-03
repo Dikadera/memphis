@@ -21,15 +21,7 @@ import {
   getDownloadURL
 } from 'https://www.gstatic.com/firebasejs/11.0.1/firebase-storage.js';
 
-const firebaseConfig = {
-  apiKey: 'AIzaSyAk2epUFGW2PWvW3aq0EJWGlRepTxWKkzU',
-  authDomain: 'degree-ce3ad.firebaseapp.com',
-  projectId: 'degree-ce3ad',
-  storageBucket: 'degree-ce3ad.firebasestorage.app',
-  messagingSenderId: '277688141959',
-  appId: '1:277688141959:web:9d83731750e791cb0c9022',
-  measurementId: 'G-FS3WW721NR'
-};
+import { firebaseConfig } from './secrets.js';
 
 const firebaseApp = initializeApp(firebaseConfig);
 const auth = getAuth(firebaseApp);
