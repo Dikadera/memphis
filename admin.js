@@ -9,6 +9,7 @@ import {
   getFirestore,
   collection,
   addDoc,
+  updateDoc,
   deleteDoc,
   doc,
   setDoc,
@@ -134,6 +135,7 @@ const uploadForm = document.getElementById('adminUploadForm');
 const uploadStatus = document.getElementById('adminUploadStatus');
 const uploadBtn = document.getElementById('adminUploadBtn');
 const vehicleList = document.getElementById('adminVehicleList');
+let editingCarId = null;
 
 function fileToDataUrl(file) {
   return new Promise((resolve, reject) => {
@@ -208,8 +210,15 @@ uploadForm.addEventListener('submit', async (e) => {
       createdAt: serverTimestamp()
     };
 
-    await addDoc(carsCol, newCar);
-    uploadStatus.textContent = `Published "${newCar.name}" to Memphis DB.`;
+    if (editingCarId) {
+      await updateDoc(doc(db, 'cars', editingCarId), { ...newCar, updatedAt: serverTimestamp() });
+      uploadStatus.textContent = `Updated "${newCar.name}" in Memphis DB.`;
+      editingCarId = null;
+      uploadBtn.textContent = 'Publish Vehicle';
+    } else {
+      await addDoc(carsCol, newCar);
+      uploadStatus.textContent = `Published "${newCar.name}" to Memphis DB.`;
+    }
     uploadForm.reset();
     document.getElementById('carBadge').value = 'Tokunbo · Clean Title';
   } catch (err) {
@@ -244,12 +253,46 @@ onSnapshot(carsCol, (snapshot) => {
     const row = document.createElement('div');
     row.className = 'data-row';
     row.innerHTML = `
-      <div class="data-row-info">
-        <strong>${v.name}</strong>
-        <span>${v.model} · ${formatPrice(v.price)} · ${v.mileage}</span>
+      <div style="display:flex; align-items:center; gap:0.85rem;">
+        <img src="${v.image || 'public/images/gle-63.jpg'}" alt="${v.name}" style="width:52px; height:38px; object-fit:cover; border-radius:6px; border:1px solid var(--border);" />
+        <div class="data-row-info">
+          <strong>${v.name}</strong>
+          <span>${v.model} · ${formatPrice(v.price || 0)} · ${v.mileage || 'N/A'}</span>
+        </div>
       </div>
-      <button type="button" class="btn btn-danger">Delete</button>
+      <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+        <button type="button" class="btn btn-secondary btn-feature" style="padding:0.4rem 0.75rem; font-size:0.8rem;">${v.featured ? '★ Featured' : 'Feature'}</button>
+        <button type="button" class="btn btn-secondary btn-edit" style="padding:0.4rem 0.75rem; font-size:0.8rem;">Edit</button>
+        <button type="button" class="btn btn-danger">Delete</button>
+      </div>
     `;
+    row.querySelector('.btn-feature').addEventListener('click', async () => {
+      const featuredCount = snapshot.docs.filter((item) => item.data().featured).length;
+      if (!v.featured && featuredCount >= 6) {
+        alert('You can only feature up to 6 vehicles on the homepage. Unfeature one first.');
+        return;
+      }
+      await updateDoc(doc(db, 'cars', d.id), { featured: !v.featured });
+    });
+    row.querySelector('.btn-edit').addEventListener('click', () => {
+      editingCarId = d.id;
+      document.getElementById('carModel').value = v.model || 'GLE';
+      document.getElementById('carBody').value = v.body || 'SUV';
+      document.getElementById('carName').value = v.name || '';
+      document.getElementById('carYear').value = v.year || 2021;
+      document.getElementById('carPrice').value = v.price || 0;
+      document.getElementById('carMileage').value = v.mileage || '';
+      document.getElementById('carPower').value = v.power || '';
+      document.getElementById('carExterior').value = v.exterior || '';
+      document.getElementById('carInterior').value = v.interior || '';
+      document.getElementById('carBadge').value = v.badge || 'Tokunbo · Clean Title';
+      document.getElementById('carFeatured').checked = !!v.featured;
+      document.getElementById('carImageUrl').value = v.image || '';
+      document.getElementById('carSpecs').value = Array.isArray(v.specs) ? v.specs.join('\n') : '';
+      uploadBtn.textContent = 'Update Vehicle';
+      uploadStatus.textContent = `Editing "${v.name}"...`;
+      uploadForm.scrollIntoView({ behavior: 'smooth' });
+    });
     row.querySelector('.btn-danger').addEventListener('click', async () => {
       if (!confirm(`Delete "${v.name}"?`)) return;
       await deleteDoc(doc(db, 'cars', d.id));

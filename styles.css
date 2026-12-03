@@ -311,18 +311,21 @@ body {
 
 .hero-fallback-img {
   z-index: 0;
-  animation: slowPan 24s ease-in-out infinite alternate;
+  animation: slowPan 10s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
 .hero-video {
   z-index: 1;
   opacity: 0.72;
   filter: contrast(1.08) saturate(0.45) brightness(0.75);
+  animation: slowPan 10s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
 @keyframes slowPan {
-  0% { transform: scale(1) translateY(0); }
-  100% { transform: scale(1.07) translateY(-1.5%); }
+  0% { transform: scale(1.03) translate(-2%, 0); }
+  100% { transform: scale(1.14) translate(2.5%, -1.5%); }
 }
 
 .hero-vignette {
@@ -1177,5 +1180,32 @@ body {
   }
   .admin-modal-body {
     padding: 1.5rem;
+  }
+}
+
+/* Mobile Stability & Hamburger Polish */
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+@media (max-width: 768px) {
+  .nav-container {
+    padding: 0 1.25rem;
+  }
+  .hero-title {
+    font-size: clamp(2.1rem, 9vw, 3rem);
+  }
+  .contact-grid {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+  .modal-grid {
+    grid-template-columns: 1fr;
+  }
+  .footer-inner {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1.25rem;
   }
 }

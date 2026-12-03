@@ -170,13 +170,7 @@ document.addEventListener('DOMContentLoaded', () => {
     navbar.classList.toggle('scrolled', window.scrollY > 40);
   });
 
-  // Mobile drawer
-  const toggle = document.getElementById('mobileToggle');
-  const drawer = document.getElementById('mobileDrawer');
-  toggle.addEventListener('click', () => drawer.classList.toggle('open'));
-  document.querySelectorAll('.mobile-link').forEach((link) => {
-    link.addEventListener('click', () => drawer.classList.remove('open'));
-  });
+  // Mobile drawer handled at top level
 
   // Modal close
   document.getElementById('modalClose')?.addEventListener('click', closeModal);
@@ -464,7 +458,7 @@ onSnapshot(
       if (el) el.textContent = data.contact;
     }
     if (data.heroSubtitle) {
-      const el = document.querySelector('.hero-subtitle');
+      const el = document.querySelector('.contact-desc');
       if (el) el.textContent = data.heroSubtitle;
     }
   },
@@ -499,4 +493,14 @@ document.getElementById('vehicleModal')?.addEventListener('click', (e) => {
 });
 document.addEventListener('keydown', (e) => {
   if (e.key === 'Escape') closeModal();
+});
+
+// Ensure mobile hamburger drawer works reliably on all pages
+const mobileToggleBtn = document.getElementById('mobileToggle');
+const mobileDrawerEl = document.getElementById('mobileDrawer');
+mobileToggleBtn?.addEventListener('click', () => {
+  mobileDrawerEl?.classList.toggle('open');
+});
+document.querySelectorAll('.mobile-link').forEach((link) => {
+  link.addEventListener('click', () => mobileDrawerEl?.classList.remove('open'));
 });
